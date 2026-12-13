@@ -1,1 +1,446 @@
-# BMW-Drive-3D2
+# BMW Drive 3D 🚗
+
+Un visualiseur de voitures 3D dans le navigateur, façon configurateur de salon automobile :
+tu choisis ton modèle **BMW M**, tu changes les couleurs, tu tournes autour de la voiture
+pour la regarder sous tous les angles… puis tu cliques sur **🏁 Conduire** et tu pars
+rouler avec dans une petite ville en 3D !
+
+> ⚠️ **Projet de fan, non affilié à BMW.** Les voitures sont de **vrais modèles 3D
+> détaillés** créés par des artistes indépendants et partagés sous licence **CC BY 4.0**
+> (voir crédits ci-dessous) — ce ne sont pas des fichiers officiels BMW. Les noms de
+> modèles et les caractéristiques sont donnés à titre d'information, d'après les données
+> publiques du constructeur pour des versions récentes ; ils peuvent varier selon
+> l'année, le marché et les options.
+
+## Les modèles
+
+| Modèle | Carrosserie | Puissance | 0 à 100 km/h | Vitesse max |
+|---|---|---|---|---|
+| BMW M2 (G87) | Coupé | 480 ch | 4,0 s | 250 km/h (285 pack M Driver) |
+| BMW M3 (G80) | Berline | 480 ch | 4,2 s | 250 km/h |
+| BMW M4 (G82) | Coupé | 480 ch | 4,2 s | 250 km/h |
+| BMW M4 Competition M xDrive (G82) | Coupé | 530 ch | 3,5 s | 250 km/h (290 pack M Driver) |
+| BMW M5 (G90) | Berline hybride | 727 ch | 3,5 s | 250 km/h (305 pack M Driver) |
+| BMW M8 Competition (F92) | Coupé | 625 ch | 3,2 s | 250 km/h (305 pack M Driver) |
+| BMW X5 M Competition (F95) | SUV | 625 ch | 3,9 s | 250 km/h (285 pack M Driver) |
+| BMW X6 M Competition (F96) | SUV coupé | 625 ch | 3,9 s | 250 km/h (285 pack M Driver) |
+| BMW XM Label (G09) | SUV hybride | 748 ch | 3,8 s | 250 km/h (290 pack M Driver) |
+| BMW i4 M50 | Gran Coupé électrique | 544 ch | 3,9 s | 225 km/h |
+| BMW iX M60 | SUV électrique | 619 ch | 3,8 s | 250 km/h |
+
+Chaque modèle affiche un vrai modèle 3D détaillé (fichier GLB) et sa fiche technique.
+Quand le modèle exact n'existe pas en licence libre, le modèle BMW le plus proche est
+utilisé et c'est indiqué dans l'application et dans le tableau des crédits ci-dessous.
+Si un fichier ne charge pas (connexion, CDN), une version stylisée construite en code
+s'affiche à la place, le temps du chargement ou en secours.
+
+## Crédits des modèles 3D (CC BY 4.0)
+
+Tous les modèles sont sous licence
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) :
+réutilisation et redistribution autorisées avec attribution. Merci aux auteurs !
+
+| Emplacement | Modèle 3D affiché | Auteur | Source |
+|---|---|---|---|
+| M2 | BMW M2 | Manuel Contento | [Sketchfab](https://sketchfab.com/3d-models/none-394feedd0a0742c595917c7b0f6edcad) |
+| M3 | BMW M3 Competition Touring G81 | Black Snow | [Sketchfab](https://sketchfab.com/3d-models/e2a4d608b2034e639c7eb6a2ef8dbfa1) |
+| M4 | BMW M4 G82 | vecarz | [Sketchfab](https://sketchfab.com/3d-models/none-bdea1df6c22e4efd9b01a52034789fd7) |
+| M4 Competition | BMW M4 Competition M Package | SRT Performance | [Sketchfab](https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b) |
+| M5 | BMW M5 CS F90 | fvrenbld | Sketchfab (via le dépôt 5krm/m5cs) |
+| M8 Competition | BMW M6 Gran Coupé (le plus proche) | Black Snow | [Sketchfab](https://sketchfab.com/3d-models/none-f132152d91dd41bda8ae806ad6e4a5d2) |
+| X5 M Competition | BMW X5 M Competition 2020 | David_Holiday | [Sketchfab](https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753) |
+| X6 M Competition | BMW X6 M Competition | vecarz | [Sketchfab](https://sketchfab.com/3d-models/none-3979a908081948e0971f5a5380b60a0f) |
+| XM Label | BMW X7 M60i (grand SUV le plus proche) | Nazh Design | [Sketchfab](https://sketchfab.com/3d-models/05fe5fcdec714aa7b23b226c0aec51ad) |
+| i4 M50 | BMW i8 (électrique BMW le plus proche) | vecarz | [Sketchfab](https://sketchfab.com/3d-models/b7108d20560c43e2b0a2d1473b311cfb) |
+| iX M60 | BMW X3 2020 (SUV BMW le plus proche) | tonielpro520 | [Sketchfab](https://sketchfab.com/3d-models/5142078aebec406688e19401985050ec) |
+
+Les fichiers GLB sont chargés depuis des CDN publics (jsDelivr / GitHub) qui
+redistribuent ces modèles sous la même licence, notamment la bibliothèque
+[carros](https://github.com/pedrosoandre/carros) (modèles CC BY uniquement).
+**Voitures garées** : citadine, berline, SUV familial, van et utilitaire
+léger du **Car Kit de [Kenney](https://kenney.nl/assets/car-kit)**, licence
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (domaine
+public, attribution non requise mais donnée ici par merci). Modèles légers
+(~170-240 Ko) instanciés par type avec teintes variées ; repli sur des
+voitures simples construites en code si le chargement échoue.
+
+Modifications : mise à l'échelle, recentrage, teinte de carrosserie/jantes/vitres,
+éclairage de studio, roues mises sur pivots pour le mode jeu (détection
+géométrique et découpage des meshes de roues fusionnés, sans changer l'aspect). Les portes des modèles détaillés ne s'ouvrent pas (le bouton Portes
+n'apparaît que sur la version stylisée de secours) ; la couleur
+ne s'applique pas au X7 (matériau unique texturé), et les boutons
+non applicables sont grisés. Les feux allumés sont ceux du modèle
+d'origine, repérés par nom, position et couleur : rien n'est ajouté
+sur la carrosserie. Si aucun feu n'est identifiable sur un modèle
+(cas du modèle en un seul bloc texturé), aucun feu n'est ajouté.
+
+## Fonctionnalités
+
+- 🏎️ **11 modèles M** à choisir en un tap, fiche technique à l'écran
+- 🎨 **12 couleurs de carrosserie** métallisées, **4 couleurs de jantes**, **3 teintes de vitres**
+- 🔄 **Rotation libre** tactile ou souris, zoom pincement/molette, rotation automatique
+- 📷 **Vues prédéfinies** : 3/4 avant, avant, profil, arrière, dessus, intérieur
+- 💡 **Phares et feux arrière d'origine allumables** (émission douce,
+  stop rouge franc au freinage sur la petite partie rouge d'origine, éclairage de la route sans faisceau visible)
+- 🚪 **Portes ouvrantes** animées sur la version stylisée de secours
+- 📸 **Photo PNG** du rendu à télécharger
+- 🏁 Studio propre : podium, anneau lumineux, ombres, reflets sobres
+  (sans clone-reflet coûteux). Le bouton **🏁 Conduire** est en grand
+  **en haut à droite**, et le bouton **🙈 Masquer l'interface** cache
+  le panneau du bas (Carrosserie → Options) pour voir la voiture en
+  plein écran — Conduire reste visible, **👁 Afficher l'interface**
+  le fait revenir
+- 🎮 **Mode jeu** : le bouton **Conduire** fait apparaître la voiture choisie
+  (avec sa couleur) dans un **downtown de 880 m de côté** à échelle réaliste —
+  boulevard central avec terre-plein planté, avenues de 4 voies, rues
+  secondaires, rocade périphérique, gratte-ciel au centre (jusqu'à ~145 m)
+  qui décroissent vers les bords, parc, place avec fontaine et obélisque,
+  parkings, front de mer au sud, feux de circulation fonctionnels, voitures
+  garées, enseignes de commerces fictives — et tu roules librement, avec
+  compteur de vitesse, caméra de poursuite (6 vues dont verrouillée proche et libre souris), quartiers résidentiels avec maisons et jardins où l'on peut entrer, boîte manuelle à embrayage, collisions qui glissent le long des murs et dérive
+  au frein à main. Ville **originale construite en code**, inspirée de
+  l'ambiance d'un centre-ville type GTA : aucun asset, aucune texture et
+  aucune carte de GTA/Rockstar n'est copiée.
+  **Campagne détaillée (version 2026.12.13-1)** : map de **1 760 m de
+  côté** — autour de la ville (nord, est, ouest ; la mer reste au sud),
+  **relief roulable** (collines et vallons que la voiture monte et
+  descend pour de vrai, suspension par roue), **chemins de terre
+  courbes** avec ornières, bords herbeux et cailloux, champs avec
+  sillons, rangées de cultures, blé et prairies fleuries, clôtures
+  en bois, haies, buissons, rochers, herbes hautes et fleurs,
+  8 fermes détaillées (grange à porte en croix, maison, silo,
+  enclos, tracteur garé, caisses et tonneaux), un **ruisseau au
+  nord franchi par des ponts en bois**, poteaux électriques avec
+  fils, panneaux directionnels, un moulin à vent et un étang.
+  **Routes de campagne** asphaltées en prolongeant le boulevard vers
+  le nord et l'avenue centrale vers l'est/ouest ; les chemins de
+  terre bouclent autour de la ville (adhérence réduite, poussière
+  légère) et des pistes rejoignent les fermes. La mini-carte montre
+  champs, ruisseau, chemins, fermes et la limite de map (haie au
+  bord, pas de chute dans le vide). Géométries fusionnées/instanciées
+  pour rester fluide sur petit PC et téléphone.
+  **Caméra collines (version 2026.12.13-2)** : toutes les vues de
+  poursuite (loin, proche, haute, verrouillée, libre) suivent la
+  hauteur réelle de la voiture et restent toujours au-dessus du
+  terrain, montée rapide et descente douce dans les pentes — fini
+  la caméra qui passait sous les collines. Vue capot inchangée.
+  **Plongée de freinage réaliste (version 2026.12.13-2)** : petite
+  plongée ferme façon sport au freinage (et léger cabrage au gaz,
+  roulis contenu en virage), roues toujours posées sur leur sol,
+  jamais sous le terrain, même en pente.
+  **Maisons détaillées (version 2026.12.13-3)** : les maisons des
+  quartiers résidentiels et les maisons de ferme sont refaites en
+  code très détaillé (pas de modèle externe ajouté, pour garder le
+  chargement léger) : murs texturés crépi/brique/pierre, toit en
+  tuiles avec débord, faîtière, gouttières et lucarnes, fenêtres à
+  cadres et croisillons avec volets colorés et jardinières fleuries,
+  porte avec porche sur poteaux et lanterne, garage rainuré à
+  hublots, haies, fleurs, boîte aux lettres, fenêtres éclairées la
+  nuit. Portails ouverts et entrée en voiture inchangés, immeubles
+  de la ville inchangés.
+  **Rétroviseurs rabattables (version 2026.12.13-4)** : éteindre le
+  moteur avec R verrouille la voiture comme une vraie : les
+  rétroviseurs DÉJÀ présents dans le modèle se rabattent en douceur
+  contre la porte (environ 0,8 s), petit bruit de verrouillage et
+  un flash orange des optiques existantes. Redémarrer avec R les
+  déploie avec un double flash. Aucun rétroviseur n'est ajouté sur
+  la carrosserie : sur les modèles détaillés, les triangles
+  existants du rétro sont découpés des meshes fusionnés et mis sur
+  un pivot à sa base (vérifié sur les 11 modèles : géométrie
+  déployée identique, aucun triangle perdu). Au spawn moteur
+  allumé et à la sortie du mode Conduire, rétros déployés.
+  **Écran de chargement (versions 2026.12.12-18 et -19)** : au premier
+  chargement et à l'entrée en mode Conduire, un écran plein écran
+  « BMW Drive 3D » (logo original dessiné en SVG, pas de logo
+  officiel) avec barre de progression et étapes en français
+  (voiture, ville, campagne, prêt) masque la génération de la map
+  et les bugs visuels transitoires, puis disparaît en fondu.
+  Durée minimale d'affichage : environ 1,8 s au premier chargement
+  et 2,8 s à l'entrée en mode Conduire, barre qui avance
+  régulièrement pendant ce temps (le jeu lui-même n'est pas ralenti).
+  Garde-fou : il se retire tout seul avec un message après 20 s
+  si quelque chose bloque, jamais d'écran figé.
+  Les **roues tournent et braquent** et la caisse bouge sur ses amortisseurs
+  (plongée au freinage, roulis en virage) sur 10 modèles sur 11 ; seul le XM
+  (modèle 3D en un seul bloc texturé) roule sans roues animées.
+  **Physique des pneus par roue** (version 2026.12.12-8) : chaque pneu
+  suit la hauteur réelle du sol sous lui — **les roues montent sur les
+  trottoirs** au lieu de les traverser, la caisse se penche quand un
+  côté monte, la suspension absorbe la bordure (plus dure si tu la
+  prends vite, sans bloquer la voiture). L'adhérence dépend de la
+  surface : route sèche au maximum, trottoir/allée légèrement moins,
+  **pelouse nettement moins** (ça patine, freinage plus long, virages
+  plus glissants). Transfert de charge visible, écrasement léger des
+  pneus, roues arrière qui patinent au démarrage et se bloquent au
+  frein à main
+
+## Comment lancer
+
+### Option 1 : GitHub Pages (recommandé)
+
+1. Va dans l'onglet **Settings** du dépôt
+2. Clique sur **Pages** dans le menu de gauche
+3. Dans **Branch**, choisis `main` puis clique sur **Save**
+4. Après une minute, le site est en ligne à l'adresse indiquée par GitHub
+
+### Option 2 : en local
+
+Télécharge `index.html` et ouvre-le dans ton navigateur. C'est tout :
+un seul fichier, aucune installation (connexion internet requise pour la librairie 3D).
+
+## Mode d'emploi
+
+1. **Choisis un modèle** dans la barre en haut (M2, M4 Competition, XM…)
+2. **Glisse** sur l'écran pour tourner autour, **pince** ou **molette** pour zoomer
+3. **Change la couleur** de la carrosserie, des jantes et des vitres en bas
+4. Essaie les **vues** toutes prêtes, dont la vue **Intérieur**
+5. Allume les **phares**, puis prends une **photo PNG**
+6. Clique sur **🏁 Conduire** pour rouler en ville avec la voiture choisie
+
+## Mode jeu : les commandes
+
+| Action | PC (clavier) | Mobile |
+|---|---|---|
+| Accélérer | `Z` / `W` / `↑` | bouton **Gaz** |
+| Freiner / marche arrière | `S` / `↓` | bouton **Frein** |
+| Tourner | `Q` `D` / `A` `D` / `←` `→` | boutons **◀ ▶** |
+| Frein à main (dérive) | `Espace` | bouton **Frein à main** |
+| **Turbo** 🔥 (boost + flammes, auto et semi-auto) | `Shift` | bouton **🔥 Turbo** |
+| **Boîte Auto → Manuel → Semi-auto** ⚙️ | `N` ou bouton ⚙️ | bouton **Auto/Manuel/Semi-auto** |
+| **Embrayage** (manuel, maintenir) | `Shift` | bouton **Embrayage** |
+| **Rapport supérieur / inférieur** | manuel : `Shift+E` / `Shift+A` (embrayage appuyé) · semi-auto : `E` / `A` palettes sans embrayage | boutons **Rapport + / −** |
+| **Démarrer / éteindre le moteur** 🔑 | `R` ou bouton 🔑 | bouton 🔑 **Moteur** |
+| **Phares** 💡 (allumés par défaut en jeu) | `L` ou bouton 💡 | bouton 💡 **Phares** |
+| Couper le son | `M` ou bouton 🔊 | bouton 🔊 |
+| Changer de caméra (loin / proche / capot / haute / **verrouillée proche** / **libre souris**) | `C`, `1` à `6` ou bouton 📷 ; vue libre : glisser la souris | bouton 📷 ; vue libre : glisser le doigt |
+| Regarder derrière (maintenir) | `B` | — |
+| Klaxon 📯 | `H` | bouton 📯 **Klaxon** |
+| Pause ⏸ | `P` ou bouton ⏸ | bouton ⏸ |
+| Plein écran | `F` | — |
+| Respawn | `T` ou bouton ↺ | bouton ↺ |
+| Retour au visualiseur | `Échap` ou bouton ✕ | bouton ✕ |
+
+En jeu, tu as aussi :
+
+- 🔊 **Son moteur GRAVE et plein, différent pour chaque véhicule**
+  (refait après le retour « on dirait un moucheron » : train d'impulsions
+  d'échappement à la fréquence d'allumage, harmoniques basses dominantes,
+  filtre plafonné, bruit d'échappement grave, turbo en souffle d'air —
+  plus aucun sifflement aigu. Aucun fichier audio, aucun enregistrement :
+  tout est généré en direct par WebAudio, inspiré du moteur réel de
+  chaque modèle). **M2** : 6 cylindres
+  S58 compact et rageur. **M3 / M4** : même S58 avec **boîte manuelle
+  6 rapports** (les autres thermiques ont 8 rapports). **M4 Competition** :
+  le plus agressif, pops d'échappement à la décélération. **M5** : V8
+  hybride, grondement grave + assistance électrique discrète. **M8** : V8
+  grave et noble. **X5 M** : V8 de SUV très grave et massif. **X6 M** :
+  V8 de SUV coupé plus sportif. **XM** : V8 hybride rechargeable très
+  grave, assistance électrique plus présente. **i4 M50** : électrique
+  grave et futuriste. **iX M60** : électrique encore plus grave et
+  spatial. **Démarrage à froid M4 / M4 Competition refait après
+  recherche** (version 2026.12.12-15), d'après le vrai S58 : démarreur
+  très bref, **aboiement initial grave** (bark, ~1 880 tr/min M4 /
+  ~2 050 M4 Competition), puis **ralenti haut de chauffe catalyseur**
+  rauque (~1 320 / ~1 420 tr/min) qui **redescend progressivement**
+  vers le ralenti chaud, avec crépitements courts et léger cliquetis
+  wastegate ; la phase froide réelle (~20 s à 1 min) est compressée
+  en ~3 s de jeu, et un coup de gaz rend la main au son normal.
+  **Version 2026.12.12-16** : démarrage M4 / M4 Competition un peu
+  plus fort, et **fondu enchaîné** entre la fin du démarrage et le
+  son moteur normal (régime continu, plus de coupure audible), y
+  compris au coup de gaz pendant la chauffe et au maintien de `R`.
+  Le compte-tours suit la séquence ;
+  les autres thermiques ont le même principe avec leur caractère
+  (V8 plus grave). Au spawn, avec `R` et au redémarrage après calage
+  (signal « prêt » doux pour les électriques). Synthèse WebAudio,
+  pas un enregistrement BMW. Pour tous : ralenti vivant, admission et échappement séparés,
+  souffle turbo qui monte avec la charge, décharge turbo et pops au
+  passage de rapport et quand on relâche l'accélérateur, crissement de
+  pneus en drift proportionnel au glissement, vent et bruit de roulement
+  qui montent avec la vitesse, souffle du boost, choc contre les
+  bâtiments selon la violence, et mixage avec compresseur pour ne jamais
+  saturer. Touche `M` ou bouton 🔊 pour couper le son ; rapport et régime
+  sont affichés à côté du compteur. ⚠️ Ce sont des sons **synthétisés**,
+  pas de vrais enregistrements de moteurs BMW (ceux-là sont protégés)
+- 🔑 **Touche `R` : démarrer / éteindre le moteur** (bouton 🔑 **Moteur**
+  maintenu aussi, sur PC comme au tactile). Au spawn, le moteur démarre
+  tout seul (démarreur + explosion initiale, surtout sur M4). Moteur
+  allumé : un appui éteint, maintenir ne fait rien de plus. Moteur
+  éteint : **appui court = démarrage normal** ; **maintenir `R` = le
+  démarreur continue, le régime et le bruit montent** (jauge à l'écran,
+  zone rouge après 2,2 s, grincement de démarreur qui force) ;
+  **relâcher avant 2,8 s = démarrage réussi**, retombée au ralenti ;
+  **maintenir 2,8 s ou plus = grincement puis moteur coupé**
+  (« Démarreur forcé trop longtemps — moteur éteint, R pour
+  redémarrer »), sans casse définitive. Éteint : plus de son moteur,
+  plus d'accélération ni de turbo, la voiture roule en roue libre et
+  s'arrête. Électriques : signal « prêt », le maintien ne change rien
+  (version 2026.12.12-15)
+- 🔥 **Turbo** : `Shift` donne un coup de pouce net mais raisonnable
+  (+32 % d'accélération, vitesse max +12 %, flammes aux échappements,
+  champ de vision légèrement élargi). La jauge se vide en ~5 s et se
+  recharge en ~8 s
+- 🎛️ **Combiné d'instruments** en bas à droite, style sobre sans logo :
+  cadran de vitesse à aiguille + **km/h numérique**, compte-tours,
+  rapport, jauge turbo et **voyants fonctionnels** (moteur, phares,
+  turbo, frein à main). **Moteur éteint = combiné éteint** : aiguilles
+  au repos, aucune indication de vitesse ni de rapport, comme un vrai
+  tableau de bord. Compact sur mobile, au-dessus des pédales tactiles
+- 🗺️ **Minimap ronde** en haut à gauche, plus petite : elle **tourne avec la voiture** (flèche fixe vers le haut), lettres **N / E / S / O** sur les côtés qui tournent avec la carte, **zoomée à faible vitesse et dézoomée quand tu accélères**
+- 🛞 **Conduite arcade simple et cohérente** : un seul modèle facile à
+  comprendre — accélération franche (M4 Competition : 0-100 en ~3,4 s
+  en simulation), freinage fort et stable (100→0 en ~26 m, 180→0 en
+  ~83 m), direction efficace à toutes les vitesses avec diminution
+  douce, adhérence unique, frein moteur léger (roue libre 100→87 km/h
+  en 5 s), vitesse max égale à celle de la fiche, drift au frein à
+  main contrôlable et récupérable, marche arrière limitée à ~20 km/h.
+  Version 2026.12.12-7 : **adhérence latérale relevée et virages plus
+  francs** (cap gagné en 1 s plein braquage en simulation : ~41° à
+  50 km/h, ~36° à 100, ~32° à 150, presque sans crabe), et **feux
+  stop** : la petite partie rouge d'origine des feux arrière s'allume
+  en rouge franc dès que tu freines, même à l'arrêt (rien d'ajouté sur
+  la carrosserie ; sur les modèles où phares et feux arrière sont
+  fusionnés en un seul mesh, les triangles arrière existants sont
+  séparés des triangles avant pour les allumer séparément). Seul le
+  XM (modèle en un seul bloc texturé) n'a aucun feu identifiable,
+  immobilité parfaite à l'arrêt, collisions en 2 cercles (avant +
+  arrière) à la taille de la voiture. Les SUV sont un peu moins vifs,
+  les électriques ont le couple immédiat. Pas un simulateur : une
+  conduite fun et prévisible au clavier comme au tactile
+- ⚙️ **Menu Réglages** (bouton dans le visualiseur et en jeu) : qualité
+  graphique **Auto / Très faible / Faible / Moyen / Haut / Ultra**
+  (résolution, ombres, distance d'affichage), **heure Jour / Nuit /
+  Auto**, **météo Auto ou Manuel (soleil, nuageux, pluie,
+  brouillard, neige)**, **embrayage réaliste Oui/Non**, **reflets réglables en %** et **volume en %**. Tes choix sont
+  sauvegardés sur l'appareil ; en Auto, on démarre léger et la qualité
+  monte seulement si le FPS suit (jamais jusqu'en Ultra tout seul).
+  Au redémarrage, le jeu repart toujours en Auto ou en qualité sûre :
+  Ultra ne s'applique que s'il est re-choisi dans la session, pour
+  éviter tout écran blanc. La version est affichée en haut du
+  visualiseur et dans le HUD du jeu (ex. `version 2026.12.13-4`) :
+  si tu ne la vois pas, recharge la page ou ajoute `?v=20261213-2`
+  à l'adresse pour contourner le cache du navigateur.
+  **Reflets sobres par défaut (35 %)** pour garder une image lisible ;
+  le curseur permet de les remonter si tu veux
+- 📷 **6 caméras** (`C` ou `1` à `6`) : loin, proche, capot, haute,
+  **verrouillée proche** (collée à la voiture, distance fixe, elle ne
+  s'éloigne pas quand tu accélères) et **libre** (glisse la souris ou le
+  doigt pour regarder devant, les côtés et derrière en conduisant)
+- 🏡 **Quartiers résidentiels** sur les côtés de la map : maisons avec
+  toits en pente, jardins clôturés et **portails ouverts sur des allées —
+  tu peux entrer en voiture** dans les jardins (murs et clôtures solides)
+- ⚙️ **Boîte 3 modes** (`N` en cycle : **Automatique → Manuel →
+  Semi-automatique**, version 2026.12.13-2) : en manuel,
+  **`Shift` = embrayage** (maintenu, le gaz fait monter le régime dans le
+  vide avec un long bruit, la voiture n'avance pas), **`Shift+E`** rapport
+  supérieur, **`Shift+A`** rapport inférieur, uniquement embrayage appuyé.
+  En **semi-automatique**, pas d'embrayage : **`E`** rapport supérieur,
+  **`A`** rapport inférieur comme des palettes (en semi-auto, `A` ne
+  tourne plus à gauche, utilise `Q` ou les flèches), **aucun calage**,
+  arrêt en prise sans problème, la boîte redescend toute seule en 1ère
+  à l'arrêt, marche arrière en descendant les rapports jusqu'à `R` à
+  l'arrêt (refusée en roulant, comme un rétrogradage incompatible).
+  Le turbo `Shift` marche en automatique et en semi-automatique.
+  Voyants AUTO / MANUEL / SEMI-AUTO et EMBRAYAGE au combiné. Sur
+  mobile : bouton de mode, Rapport +/− en manuel et semi-auto,
+  bouton Embrayage seulement en manuel.
+  **Embrayage réaliste strict** (versions 2026.12.12-12/-13, dans
+  **⚙️ Réglages → Conduite**, désactivé par défaut) : point de
+  patinage avec démarrage progressif (la voiture avance doucement au
+  ralenti en 1ère), régime qui chute
+  au point de friction, moteur qui **broute** sur un rapport trop haut
+  à basse vitesse puis **cale** si tu insistes, et **calage** si tu
+  démarres en **2e sans gaz ni patinage soigné** (en 2e avec gaz et
+  patinage en douceur, ça passe ; en **4e et plus, départ
+  impossible, calage direct** même gaz à fond), si tu **freines
+  jusqu'à l'arrêt en prise sans embrayer**, et la boîte **refuse
+  les rapports gaz à fond** (lève le pied pour changer). En
+  **1ère et marche arrière, pas de calage au démarrage** : au clavier
+  on ne peut pas relâcher doucement en accélérant, donc relâcher
+  d'un coup donne juste un petit à-coup, puis la voiture part au
+  ralenti ou avec un peu de gaz. Message
+  « Moteur calé », redémarrage avec `R` au point mort ou embrayage
+  appuyé. Rétrograder sur un rapport incompatible avec la vitesse est
+  refusé avec un grincement. Désactivé : conduite simple et
+  tolérante, aucun calage. Sans effet en automatique ni en semi-automatique
+- ⛽ **Stations-service détaillées et jauge d'essence**
+  (version 2026.12.12-11) : 4 stations réparties dans la ville
+  (icône orange ⛽ sur la minimap, enseignes et **prix fictifs
+  affichés**, auvent éclairé la nuit, **vraies pompes** avec écran
+  prix, clavier, pistolet et tuyau, boutique). La jauge est dans le
+  combiné en bas à droite ; la consommation dépend de ta conduite
+  (gaz, régime, turbo, gaz à l'embrayage), avertissement en réserve,
+  moteur qui tousse puis cale à sec. **Gare-toi dans la zone jaune
+  peinte au sol à côté d'une pompe** et arrête-toi : le plein se
+  fait tout seul et la jauge remonte. Mal garé = message clair,
+  pas de plein. Électriques
+  (i4/iX) : c'est la charge
+  batterie 🔋, rechargée à la station. Respawn `T` = dépannage
+  (un fond d'essence)
+- 🌙 **Mode nuit** : dans **⚙️ Réglages → Heure** : **Jour**, **Nuit**
+  ou **Auto** (cycle jour/nuit tout seul). La nuit, les phares
+  éclairent vraiment la route, les lampadaires, fenêtres, vitrines
+  et enseignes s'allument, ciel étoilé et lune, combiné lisible
+- 🌦️ **Météo réglable** : dans **⚙️ Réglages → Météo** : **Auto**
+  (elle change toute seule de temps en temps, avec un petit message)
+  ou **Manuel** puis **Soleil / Nuageux / Pluie / Brouillard /
+  Neige**. Pluie : gouttes, route mouillée qui reflète, essuie-glaces,
+  adhérence réduite (freinage plus long, virages plus glissants).
+  Neige : flocons et adhérence encore plus faible. Brouillard :
+  visibilité réduite. Tes choix sont sauvegardés sur l'appareil
+- 🛑 **Frein moteur au rétrogradage** : en manuel, rétrograder
+  ralentit la voiture comme en vrai, plus fort sur les rapports
+  courts, régime qui monte et son cohérent ; embrayage appuyé ou
+  point mort = roue libre. En automatique, frein moteur léger
+  quand tu relâches l'accélérateur
+- 🎨 **Peinture M3/M4 corrigée** (version 2026.12.12-11) : les
+  modèles paraissaient cabossés à cause des matériaux (vraie
+  peinture M3 non recolorée, reflets miroir sur géométrie facettée
+  M4) ; peinture unifiée et reflets doux, carrosserie propre dans
+  le menu comme en jeu
+- 🌤️ **Graphismes allégés et lisibles** : jour clair et neutre, aucun
+  post-traitement (rendu direct uniquement), pas de vignette gênante, reflets
+  sobres, façades à échelle réaliste (fenêtres plus petites), routes
+  neutres, arbres et buissons simples, passages piétons à bonne
+  échelle, enseignes et vitrines calmes. Ville de 880 m conservée,
+  fusion des géométries statiques, instancing, grille spatiale pour
+  les collisions, résolution plafonnée et ombres moyennes par défaut :
+  la fluidité d'abord, sur iPhone 11 comme sur PC modeste.
+  ⚠️ Honnêtement : ce n'est pas GTA 5 (un jeu de 100 Go fait par des
+  centaines de personnes, impossible dans un fichier web sur téléphone)
+
+## Technique
+
+- Un seul fichier `index.html` autonome
+- [Three.js](https://threejs.org/) (CDN, modules ES) pour la 3D : GLTFLoader +
+  décodeur Meshopt pour les vrais modèles GLB, matériaux physiques PBR,
+  ombres douces, environnement PMREM ; **rendu direct uniquement**
+  (le post-traitement a été retiré : combiné à d'anciens réglages
+  Ultra sauvegardés et au cache navigateur, il produisait un écran
+  blanc). Migration des anciens réglages au démarrage, message de
+  diagnostic clair en français en cas d'erreur au lieu de boutons
+  muets ;
+  voitures stylisées construites en code en secours
+- Ville procédurale déterministe (plan généré en données, puis rendu) :
+  ~250 bâtiments, 100 feux, ~300 voitures garées et ~900 arbres/palmiers/
+  lampadaires pour seulement ~75 draw calls grâce à la fusion de géométries
+  et à l'instancing
+- Conduite : modèle arcade unique testé en Node (0-100, freinages
+  100→0 et 180→0, virages à 50/100/150 km/h, drift et récupération,
+  immobilité, roue libre, collisions avant/arrière, aucun NaN sur
+  entrées aléatoires)
+- Sons 100 % synthèse WebAudio grave (impulsions d'échappement,
+  harmoniques basses, bruits filtrés, pops, souffle turbo, pneus, vent)
+  avec un profil sonore par véhicule et compresseur de mixage ; aucun
+  fichier audio externe. Touche `E` pour démarrer/éteindre le moteur
+- Interface en français, pensée pour mobile et PC
+
+## Idées d'améliorations
+
+- [ ] Plus de modèles (M3 Touring, M5 Touring, i5 M60, X3 M…)
+- [ ] Choix du décor (ville de nuit, montagne, circuit)
+- [ ] Intérieur plus détaillé avec choix de sellerie
+- [x] Mode « conduite » : la voiture roule en ville (fait !)
+- [ ] Comparateur de deux modèles côte à côte
+
+- Version simple et propre : barre de feux ajoutée retirée (feux d'origine seulement), HUD épuré, conduite arcade unique et cohérente, graphismes allégés en jour clair, performance légère par défaut (Auto qui démarre bas, plus de clone-reflet du podium, photo PNG sans buffer permanent).
