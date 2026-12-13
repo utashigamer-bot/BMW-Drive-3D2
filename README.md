@@ -87,9 +87,9 @@ sur la carrosserie. Si aucun feu n'est identifiable sur un modèle
 - 🏁 Studio propre : podium, anneau lumineux, ombres, reflets sobres
   (sans clone-reflet coûteux). Le bouton **🏁 Conduire** est en grand
   **en haut à droite**, et le bouton **🙈 Masquer l'interface** cache
-  le panneau du bas (Carrosserie → Options) pour voir la voiture en
-  plein écran — Conduire reste visible, **👁 Afficher l'interface**
-  le fait revenir
+  toute l'interface du visualiseur (titre, modèles, fiche et panneau
+  du bas) pour voir la voiture en plein écran — Conduire reste
+  visible, **👁 Afficher l'interface** la fait revenir
 - 🎮 **Mode jeu** : le bouton **Conduire** fait apparaître la voiture choisie
   (avec sa couleur) dans un **downtown de 880 m de côté** à échelle réaliste —
   boulevard central avec terre-plein planté, avenues de 4 voies, rues
@@ -149,6 +149,247 @@ sur la carrosserie. Si aucun feu n'est identifiable sur un modèle
   un pivot à sa base (vérifié sur les 11 modèles : géométrie
   déployée identique, aucun triangle perdu). Au spawn moteur
   allumé et à la sortie du mode Conduire, rétros déployés.
+  **Pneus réalistes + manette (version 2026.12.13-5)** : chaque roue
+  tourne à la vitesse réelle de son pneu (vitesse au sol au point de
+  contact, lacet et braquage compris, divisée par son rayon) —
+  patinage arrière au démarrage/turbo, quasi-blocage au frein à main,
+  début de blocage contenu par l'ABS au freinage très fort, sens
+  correct en marche arrière, roues avant en géométrie d'Ackermann
+  (l'intérieure braque plus que l'extérieure). Dans les collines de
+  la campagne, la caisse suit le relief de près et le débattement de
+  chaque roue est résolu exactement : les pneus restent posés sur
+  leur sol et alignés avec la voiture, ils ne se lèvent plus.
+  **Petite fumée de pneus** discrète et plafonnée (opacité faible,
+  dissipation rapide, nombre de particules limité) uniquement au
+  freinage très fort, au patinage fort, au frein à main et en drift
+  franc — rien en conduite normale, jamais de mur de fumée.
+  **Manette** (Gamepad API, en plus du clavier et du tactile qui ne
+  changent pas) : stick gauche direction analogique, **RT** gaz,
+  **LT** frein, **A** turbo/embrayage, **B** frein à main, **X/Y**
+  ou **LB/RB** rapports −/+, **LB+RB** cycle boîte
+  auto/manuel/semi-auto, **Start** pause, **Back** respawn, **R3**
+  caméra, **L3** regarder derrière, **croix haut** moteur (maintenir
+  = démarreur), **croix bas** klaxon, **croix gauche/droite**
+  clignotants, **stick droit** caméra libre (vue 6). En manuel,
+  **A maintenu** = embrayage, puis **X/Y** ou **LB/RB** rapports.
+  Dans le visualiseur : A/Start conduit, stick orbite, RT/LT zoom.
+  Message à la connexion, vibrations légères (choc, calage) si la
+  manette les supporte.
+  **Corrections ciblées (version 2026.12.13-6)** : en boîte
+  manuelle à la manette, **A maintenu** (embrayage) + **X/Y** ou
+  **LB/RB** passe enfin les rapports ; pendant l'écran de
+  chargement, la conduite est **gelée** (clavier, tactile et
+  manette, plus d'accélération à l'aveugle) ; les **troncs
+  d'arbres sont solides** en ville et en campagne (collider
+  circulaire au vrai rayon du tronc, on glisse le long, aucun
+  blocage invisible plus large que l'arbre — lampadaires, feux,
+  bancs et voitures de parking restent traversables) ; plein
+  d'essence seulement **vraiment arrêté** dans la zone jaune et
+  message station seulement arrêté ou dans la zone ; turbo qui ne
+  se vide plus au freinage et ne se recharge plus moteur éteint ;
+  **fondu météo/ciel** au lieu de changements brutaux, pluie et
+  neige qui suivent la voiture après un long trajet ; visualiseur
+  qui ne reste plus sombre après une session de nuit ; étiquettes
+  Pause/Rotation auto/Masquer l'interface synchronisées ; réglages
+  exacts (seul Ultra repart en Auto au redémarrage, reflets
+  sauvegardés jusqu'à 100 %, Échap ferme les réglages dans le
+  visualiseur) ; aide manette complète (croix gauche/droite,
+  stick droit caméra libre) ; message manette connectée en bleu
+  (plus en rouge d'erreur) ; braquage visuel plein angle à
+  l'arrêt ; moins d'allocations par image dans l'environnement.
+  **Missions taxi, signalisation, parkings, toits (version
+  2026.12.13-7)** : touche **G** ou bouton **🚕 Taxi** pour démarrer
+  / annuler les missions. Un client attend en ville ou en campagne
+  (marqueur jaune sur la minimap, flèche + distance en haut de
+  l'écran) : arrête-toi à côté, il monte, dépose-le au marqueur
+  vert avant la fin du chrono. Récompense selon distance et rapidité,
+  argent total sauvegardé,
+  missions enchaînées. **Signalisation** : 128 panneaux **STOP**
+  aux intersections sans feux et panneaux de **limitation**
+  (30 rues, 50 avenues/boulevard, 70 rocade, 80 routes de
+  campagne, 30 chemins de terre), limite actuelle affichée en bas
+  à droite. **Aucune amende** (retirées en version 2026.12.13-8
+  à la demande de Léo-Paul, même en mission) : la signalisation
+  est décorative, et les **feux de circulation** ont été refaits
+  bien visibles (gros boîtier noir face aux voitures, lampes
+  franches, plaque claire) ainsi que les **panneaux STOP et de
+  limitation**, plus grands et lumineux. **Menu ℹ️ Info**
+  (touche **I**) : toutes les commandes clavier/manette/tactile et
+  les règles des missions ; le rappel en bas à gauche est minimal
+  et masquable dans Réglages → Affichage. **Vraies places de
+  parking** : rangées de places 2,7 × 5,4 m marquées au sol
+  (lignes blanches, places handicapées bleues avec symbole,
+  flèches de sens et hachures jaunes dans les allées, contours de
+  places le long des rues), voitures garées alignées dans leur
+  place et solides. **Toits des maisons corrigés** : les triangles
+  du toit étaient enroulés à l'envers (normales vers le bas, pans
+  invisibles) ; géométrie refaite, tuiles en rangées régulières,
+  sous-face de débord et planches de rive propres. Immeubles non
+  touchés.
+  **Argent, maisons, GPS, frein à main, échappement (version
+  2026.12.13-9)** : **porte-monnaie** sauvegardé affiché sous la
+  minimap (900 € de départ la première fois). Gains : petit gain
+  en **roulant** (14 €/km), missions **taxi** (G), **livraisons
+  de colis** fermes ↔ ville (J, mieux payées), **défis** drift /
+  200 km/h / lieux découverts. Dépenses : **plein payant** à la
+  pompe au prix affiché de la station (plein partiel si pas assez
+  d'argent, jamais bloqué définitivement) et **achat de maisons**.
+  Certaines maisons résidentielles ont un panneau **À VENDRE**
+  avec le prix (environ 1 700 à 7 100 €) : arrêté devant, touche
+  **Entrée** ou bouton 🏠 Maison pour acheter (sauvegardé). Maison à
+  toi : marqueur 🏠 sur la minimap et au-dessus du toit, **garage
+  sectionnel qui s'ouvre tout seul** quand tu te mets devant
+  (voiture rentrable dedans, il se referme quand tu t'éloignes),
+  et **Entrée devant la porte d'entrée** pour visiter l'**intérieur
+  détaillé à pied** (salon, cuisine, chambre, salle de bain,
+  bureau, meubles et lumières ; ZQSD marcher, souris regarder,
+  Entrée/Échap ressortir ; intérieur chargé seulement pour une maison
+  achetée proche). **GPS de mission** : itinéraire restant tracé en
+  couleur sur la minimap suivant les routes et chemins, le trait
+  déjà parcouru disparaît derrière la voiture comme un vrai GPS,
+  prochaine direction + distance en haut de l'écran, recalcul si
+  détour, pour le client/colis puis la destination. **Frein à main
+  réaliste** : maintenu à l'arrêt avec gaz à fond, la voiture
+  n'avance pas (arrière bloqué, moteur qui force, calage possible
+  en manuel réaliste sans gaz) ; en roulant il reste l'outil du
+  drift. **Échappement visible** : petite fumée aux vraies
+  sorties du modèle (plus visible à froid et en forte
+  accélération, discrète au ralenti chaud), flammes brèves
+  bleu/orange au relâcher/rétrogradage à haut régime sur les
+  thermiques sport, rien sur les électriques. **Toits finis** :
+  pignons en mur (plus de tuiles sur le triangle), faîtière
+  arrondie, bandeaux de rive sous les égouts.
+  **Corrections (version 2026.12.13-10)** : fumée et flammes
+  d'échappement recalées sur les **vraies sorties mesurées de
+  chaque modèle** (la M4 émettait à côté de ses pots, la M3
+  depuis ses silencieux) ; maison acheter/rentrer/sortir sur
+  **Entrée** au lieu de E, qui reste aux rapports ; mode
+  développeur provisoire : solde porté à **1 000 000 €** (migration
+  une seule fois, dépenses ensuite conservées, pas de reset) pour
+  tester l'achat des maisons ; GPS qui ne
+  dessine plus que l'itinéraire restant devant la voiture.
+  **Clignotants et touches (version 2026.12.13-11)** : **W**
+  clignotant gauche (W ne fait plus avancer, Z reste avancer),
+  **C** clignotant droit, **X** warnings, **H** changer de vue,
+  **K** klaxon. Les optiques orange existantes du modèle clignotent
+  (rien ajouté sur la carrosserie ; pièces « signal » d'origine
+  quand le modèle en a, sinon optiques avant/arrière du côté),
+  voyants flèches au combiné, tic-tac léger, arrêt auto après le
+  virage ou au réappui ; boutons tactiles 🟠◀ ▶🟠 ⚠️ et croix
+  gauche/droite de la manette. Exception : le XM, modèle en un
+  seul bloc sans optique identifiable, n'a que les voyants du
+  combiné et le tic-tac.
+  **Carte en grand (version 2026.12.13-12)** : touche **virgule**
+  (à droite du N), bouton 🗺️ ou bouton tactile **Carte** — ville,
+  campagne et mer en plein écran, 🏷️ maisons à vendre avec prix,
+  🏠 maisons achetées, ⛽ stations, flèche de ta voiture. Clique ou
+  touche n'importe quel endroit : un **point GPS 📍** est posé,
+  itinéraire violet sur la minimap (trait parcouru effacé, recalcul
+  si détour, guidage en haut de l'écran), bouton **Effacer le
+  point**, Échap ou virgule referme, jeu en pause carte ouverte.
+  **Zoom carte, achat depuis la carte, tic-tac (version
+  2026.12.13-13)** : sur la grande carte, **molette** zoom centré
+  curseur, **glisser** pour déplacer, **pincement** tactile,
+  **double-clic/tap** zoom, boutons **+/−/⌂**, icônes lisibles à
+  tous les zooms, clic point GPS précis après zoom. Cliquer une
+  maison 🏷️ ouvre un **panneau d'achat** (prix, solde, bouton
+  Acheter, bouton GPS vers la maison) ; l'achat depuis la carte
+  déduit et sauvegarde comme devant la maison avec Entrée. Maison
+  déjà achetée : panneau « Ta maison » + GPS. Le **tic-tac des
+  clignotants** est rendu clairement audible (clic dès l'appui,
+  volume réglable et touche M respectés).
+  **Personnage à pied, garage et maison façon GTA (version
+  2026.12.13-14)** : touche **F** (ou bouton 🚶 Sortir, bouton
+  tactile, **Y** à la manette en auto à l'arrêt) pour **sortir de
+  la voiture** à l'arrêt et y rentrer quand tu es à côté ; le
+  plein écran passe sur **O**. Tu incarnes un homme en **costume
+  cravate et lunettes de soleil** (comme Jarvis en mode pro, sans
+  casque), articulations complètes (hanches, genoux, chevilles,
+  épaules, coudes, cou), **marche fluide** bras en opposition,
+  **Shift pour courir**, respiration au repos, caméra troisième
+  personne douce à la souris/au doigt/au stick droit, collisions
+  bâtiments/arbres/voitures, trottoirs et collines suivis.
+  **Version 2026.12.13-15** : le personnage en code est remplacé
+  par un **vrai modèle humain animé** (MakeHuman, licence CC0,
+  tenue bleu nuit, cheveux, lunettes de soleil et cravate
+  ajoutés ; marche en capture de mouvement CMU, course et repos
+  animés, ~35 000 triangles, chargé en arrière-plan). Correctifs
+  crash/perf près des maisons : l'intérieur n'est plus construit
+  ni affiché en approchant en voiture (seulement pendant le fondu
+  d'entrée), et ses lumières ponctuelles sont supprimées (elles
+  forçaient la recompilation de tous les shaders = freeze).
+  Les portes des vrais modèles 3D n'étant pas séparables, rien
+  n'est ajouté ni découpé sur la carrosserie : le personnage
+  descend à côté de la voiture (porte animée seulement sur le
+  modèle stylisé de secours). **Garage** : rentre doucement dans
+  le garage de ta maison achetée, **petite cinématique** (la
+  voiture se gare, la porte se referme, fondu), puis tu es **à
+  pied dans le garage** : sors à pied (la porte s'ouvre quand tu
+  approches) ou reprends la voiture avec F. **Maison façon
+  GTA** : **Entrée** devant la porte (ou depuis le garage) =
+  fondu vers un **intérieur séparé** (la map extérieure est
+  déchargée de l'affichage), salon, cuisine, chambre, salle de
+  bain, bureau et garage meublés, à visiter avec le personnage
+  en troisième personne ; **Entrée/Échap** ressort à pied devant
+  la porte, map extérieure rechargée, **voiture retrouvée où tu
+  l'as garée**. Achat de maison possible aussi à pied.
+  **Version 2026.12.13-16 (correctif crash sortie de voiture)** :
+  en -14/-15, sortir de la voiture (F) figeait/crashait l'onglet
+  dès la première image de marche. Cause exacte : dans la
+  recherche des collisions du personnage, la borne de boucle
+  était `iz<=iz+1` (toujours vraie) au lieu de `iz<=gz+1` —
+  boucle infinie. Corrigée (+ garde positions non finies) ;
+  scénario complet re-testé en simulation du code réel : sortie
+  F, marche, rentrée F, achat maison, intérieur, sortie, garage.
+  Le HUD conduite affiche aussi la bonne version (v2026.12.13-16).
+  **Version 2026.12.13-17 (personnage et maison refaits)** :
+  nouveau personnage **Business Man de Quaternius** (Ultimate
+  Modular Men, **CC0**) : vrai costume, cravate, cheveux,
+  lunettes de soleil ajoutées, seulement ~6 600 triangles et
+  1,5 Mo (4x plus léger que l'ancien). Locomotion refaite
+  selon les méthodes pro : **blend idle/marche/course par la
+  vitesse**, **animation synchronisée au sol** (vitesse
+  naturelle des clips mesurée : marche 1,26 m/s, course
+  2,44 m/s ; timeScale = vitesse réelle / vitesse du clip,
+  les pieds ne patinent plus), accélération/décélération
+  limitées, virages en arc, caméra indépendante du framerate.
+  Maison : **textures procédurales** (parquet, carrelage,
+  béton, tapis), plinthes, plafonniers, cadres, plantes et
+  détails de finition fusionnés par matériau, **éclairage
+  intérieur chaud** sans nouvelle lumière (aucun shader
+  recompilé), intérieur toujours construit seulement pendant
+  le fondu d'entrée.
+  **Version 2026.12.13-18 (test réel corrigé + maison première
+  personne)** : personnage **pieds posés au sol** (semelles
+  mesurées sur le modèle, ombre de contact), **foulée
+  synchronisée à la distance** avec marche/course en phase
+  (bras qui balancent, plus de glissement ni de jambes droites),
+  sortie/rentrée voiture sans tête à travers le toit ;
+  **portrait téléphone** plein écran réel (zone visible suivie,
+  minimap toujours visible, HUD sans chevauchement) ; **GPS
+  cohérent** (distance totale le long de la route, manœuvre
+  jamais supérieure au total, « fais demi-tour » quand la route
+  part derrière) ; **météo et heure adoucies** (cycle jour/nuit
+  d'environ 24 minutes, météo auto toutes les 4 à 7 minutes
+  surtout soleil/nuages, brouillard moins opaque, réglages
+  Jour/Soleil appliqués immédiatement) ; **piliers de portail
+  hors de l'allée du garage** (ouverture centrée sur l'allée).
+  Maison : **première personne** (souris/doigt regarder, ZQSD
+  marcher), **meubles réorganisés par pièce et solides**,
+  **vraies fenêtres** avec vitres transparentes sur jardin,
+  arbres et ciel jour/nuit, **lit utilisable** : près du lit,
+  Entrée pour **dormir jusqu'au matin** (réveil dans la
+  chambre, réglages d'heure forcés respectés).
+  **Version 2026.12.13-19 (garage visible porte ouverte)** :
+  le « cadre » de la porte de garage des maisons à vendre
+  était un panneau plein derrière les lames animées — porte
+  ouverte, il restait un mur et on ne voyait pas la voiture
+  garée dedans. Remplacé par de vrais montants + linteau,
+  soubassement segmenté autour de l'ouverture, et coque du
+  garage (cloisons + dalle alignées sur l'intérieur) toujours
+  dessinée : porte ouverte, on voit l'intérieur du garage et
+  la voiture depuis l'allée ; porte fermée, fermée proprement,
+  animation et collisions inchangées.
   **Écran de chargement (versions 2026.12.12-18 et -19)** : au premier
   chargement et à l'entrée en mode Conduire, un écran plein écran
   « BMW Drive 3D » (logo original dessiné en SVG, pas de logo
@@ -201,7 +442,7 @@ un seul fichier, aucune installation (connexion internet requise pour la librair
 
 | Action | PC (clavier) | Mobile |
 |---|---|---|
-| Accélérer | `Z` / `W` / `↑` | bouton **Gaz** |
+| Accélérer | `Z` / `↑` | bouton **Gaz** |
 | Freiner / marche arrière | `S` / `↓` | bouton **Frein** |
 | Tourner | `Q` `D` / `A` `D` / `←` `→` | boutons **◀ ▶** |
 | Frein à main (dérive) | `Espace` | bouton **Frein à main** |
@@ -211,13 +452,22 @@ un seul fichier, aucune installation (connexion internet requise pour la librair
 | **Rapport supérieur / inférieur** | manuel : `Shift+E` / `Shift+A` (embrayage appuyé) · semi-auto : `E` / `A` palettes sans embrayage | boutons **Rapport + / −** |
 | **Démarrer / éteindre le moteur** 🔑 | `R` ou bouton 🔑 | bouton 🔑 **Moteur** |
 | **Phares** 💡 (allumés par défaut en jeu) | `L` ou bouton 💡 | bouton 💡 **Phares** |
-| Couper le son | `M` ou bouton 🔊 | bouton 🔊 |
-| Changer de caméra (loin / proche / capot / haute / **verrouillée proche** / **libre souris**) | `C`, `1` à `6` ou bouton 📷 ; vue libre : glisser la souris | bouton 📷 ; vue libre : glisser le doigt |
+| Couper le son | `M` ou bouton 🔊 | — (pas de bouton son sur petit écran) |
+| Changer de caméra (loin / proche / capot / haute / **verrouillée proche** / **libre souris**) | `H`, `1` à `6` ou bouton 📷 ; vue libre : glisser la souris | — (pas de bouton caméra sur petit écran) ; vue libre : glisser le doigt si elle était active |
 | Regarder derrière (maintenir) | `B` | — |
-| Klaxon 📯 | `H` | bouton 📯 **Klaxon** |
+| **Clignotants** 🟠 gauche / droit | `W` / `C` (réappui = arrêt, arrêt auto après virage) | boutons 🟠◀ ▶🟠 **Cligno** |
+| **Warnings** ⚠️ | `X` | bouton ⚠️ **Warnings** |
+| Klaxon 📯 | `K` | bouton 📯 **Klaxon** |
 | Pause ⏸ | `P` ou bouton ⏸ | bouton ⏸ |
-| Plein écran | `F` | — |
-| Respawn | `T` ou bouton ↺ | bouton ↺ |
+| **Sortir / rentrer voiture** 🚶 | `F` arrêté, ou bouton 🚶 Sortir (manette : `Y` en auto à l'arrêt) | bouton 🚶 **Sortir** |
+| Marcher / courir à pied | `ZQSD` / flèches, `Shift` courir, souris caméra | boutons direction + Gaz/Frein, glisser caméra |
+| Plein écran | `O` | — |
+| Respawn | `T` ou bouton ↺ | — (pas de bouton respawn sur petit écran) |
+| **Missions taxi** 🚕 | `G` ou bouton 🚕 Taxi | bouton 🚕 Taxi |
+| **Livraisons colis** 📦 | `J` ou bouton 📦 Livraison | bouton 📦 Livraison |
+| **Acheter / rentrer / sortir maison** 🏠 | `Entrée` arrêté devant ou à pied, ou bouton 🏠 Maison | bouton 🏠 Maison |
+| **Menu Info** ℹ️ | `I` ou bouton ℹ️ Info | bouton ℹ️ Info |
+| **Carte en grand** 🗺️ (zoom molette/glisser, point GPS ou achat maison au clic) | `,` ou bouton 🗺️ Carte | bouton 🗺️ **Carte**, pincement pour zoomer |
 | Retour au visualiseur | `Échap` ou bouton ✕ | bouton ✕ |
 
 En jeu, tu as aussi :
@@ -283,7 +533,7 @@ En jeu, tu as aussi :
 - 🎛️ **Combiné d'instruments** en bas à droite, style sobre sans logo :
   cadran de vitesse à aiguille + **km/h numérique**, compte-tours,
   rapport, jauge turbo et **voyants fonctionnels** (moteur, phares,
-  turbo, frein à main). **Moteur éteint = combiné éteint** : aiguilles
+  mode de boîte AUTO/MANUEL/SEMI-AUTO, embrayage, frein à main). **Moteur éteint = combiné éteint** : aiguilles
   au repos, aucune indication de vitesse ni de rapport, comme un vrai
   tableau de bord. Compact sur mobile, au-dessus des pédales tactiles
 - 🗺️ **Minimap ronde** en haut à gauche, plus petite : elle **tourne avec la voiture** (flèche fixe vers le haut), lettres **N / E / S / O** sur les côtés qui tournent avec la carte, **zoomée à faible vitesse et dézoomée quand tu accélères**
@@ -314,15 +564,17 @@ En jeu, tu as aussi :
   brouillard, neige)**, **embrayage réaliste Oui/Non**, **reflets réglables en %** et **volume en %**. Tes choix sont
   sauvegardés sur l'appareil ; en Auto, on démarre léger et la qualité
   monte seulement si le FPS suit (jamais jusqu'en Ultra tout seul).
-  Au redémarrage, le jeu repart toujours en Auto ou en qualité sûre :
-  Ultra ne s'applique que s'il est re-choisi dans la session, pour
-  éviter tout écran blanc. La version est affichée en haut du
-  visualiseur et dans le HUD du jeu (ex. `version 2026.12.13-4`) :
-  si tu ne la vois pas, recharge la page ou ajoute `?v=20261213-2`
-  à l'adresse pour contourner le cache du navigateur.
+  Ton choix de qualité est sauvegardé ; seul **Ultra** repart en
+  Auto au redémarrage (il ne s'applique que s'il est re-choisi dans
+  la session, pour éviter tout écran blanc). La version est
+  affichée en haut du visualiseur et dans le HUD du jeu
+  (ex. `version 2026.12.13-7`) : si tu ne la vois pas, recharge la
+  page ou ajoute `?v=20261213-7` à l'adresse pour contourner le
+  cache du navigateur.
   **Reflets sobres par défaut (35 %)** pour garder une image lisible ;
-  le curseur permet de les remonter si tu veux
-- 📷 **6 caméras** (`C` ou `1` à `6`) : loin, proche, capot, haute,
+  le curseur permet de les remonter jusqu'à 100 %, et ce choix est
+  sauvegardé tel quel
+- 📷 **6 caméras** (`H` ou `1` à `6`) : loin, proche, capot, haute,
   **verrouillée proche** (collée à la voiture, distance fixe, elle ne
   s'éloigne pas quand tu accélères) et **libre** (glisse la souris ou le
   doigt pour regarder devant, les côtés et derrière en conduisant)
@@ -432,7 +684,7 @@ En jeu, tu as aussi :
 - Sons 100 % synthèse WebAudio grave (impulsions d'échappement,
   harmoniques basses, bruits filtrés, pops, souffle turbo, pneus, vent)
   avec un profil sonore par véhicule et compresseur de mixage ; aucun
-  fichier audio externe. Touche `E` pour démarrer/éteindre le moteur
+  fichier audio externe. Touche `R` pour démarrer/éteindre le moteur
 - Interface en français, pensée pour mobile et PC
 
 ## Idées d'améliorations
@@ -444,3 +696,5 @@ En jeu, tu as aussi :
 - [ ] Comparateur de deux modèles côte à côte
 
 - Version simple et propre : barre de feux ajoutée retirée (feux d'origine seulement), HUD épuré, conduite arcade unique et cohérente, graphismes allégés en jour clair, performance légère par défaut (Auto qui démarre bas, plus de clone-reflet du podium, photo PNG sans buffer permanent).
+
+<!-- Redéploiement Pages 2026.12.13-14 (échec transitoire du déploiement précédent) -->
