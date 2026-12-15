@@ -66,8 +66,10 @@ voitures simples construites en code si le chargement échoue.
 
 Modifications : mise à l'échelle, recentrage, teinte de carrosserie/jantes/vitres,
 éclairage de studio, roues mises sur pivots pour le mode jeu (détection
-géométrique et découpage des meshes de roues fusionnés, sans changer l'aspect). Les portes des modèles détaillés ne s'ouvrent pas (le bouton Portes
-n'apparaît que sur la version stylisée de secours) ; la couleur
+géométrique et découpage des meshes de roues fusionnés, sans changer l'aspect). La portière conducteur de la M2, M3, M4, M4 Competition, M5, M8, X5 M et iX
+s'ouvre vraiment (pièces d'origine du modèle mises sur pivot,
+rien d'ajouté) ; sur les autres modèles détaillés, elle ne
+s'ouvre pas et le bouton Portes n'apparaît pas ; la couleur
 ne s'applique pas au X7 (matériau unique texturé), et les boutons
 non applicables sont grisés. Les feux allumés sont ceux du modèle
 d'origine, repérés par nom, position et couleur : rien n'est ajouté
@@ -82,7 +84,7 @@ sur la carrosserie. Si aucun feu n'est identifiable sur un modèle
 - 📷 **Vues prédéfinies** : 3/4 avant, avant, profil, arrière, dessus, intérieur
 - 💡 **Phares et feux arrière d'origine allumables** (émission douce,
   stop rouge franc au freinage sur la petite partie rouge d'origine, éclairage de la route sans faisceau visible)
-- 🚪 **Portes ouvrantes** animées sur la version stylisée de secours
+- 🚪 **Portière conducteur ouvrante** sur la M2, M3, M4, M4 Competition, M5, M8, X5 M et iX (visualiseur et animation F sortir/rentrer avec geste du personnage, fondu et enfoncement au siège) ; X6 M, XM et i4 : portière fusionnée à la carrosserie dans le modèle 3D, elle ne s'ouvre pas ; portes animées sur la version stylisée de secours
 - 📸 **Photo PNG** du rendu à télécharger
 - 🏁 Studio propre : podium, anneau lumineux, ombres, reflets sobres
   (sans clone-reflet coûteux). Le bouton **🏁 Conduire** est en grand
@@ -279,14 +281,16 @@ sur la carrosserie. Si aucun feu n'est identifiable sur un modèle
   gauche/droite de la manette. Exception : le XM, modèle en un
   seul bloc sans optique identifiable, n'a que les voyants du
   combiné et le tic-tac.
-  **Carte en grand (version 2026.12.13-12)** : touche **virgule**
-  (à droite du N), bouton 🗺️ ou bouton tactile **Carte** — ville,
+  **Carte en grand (version 2026.12.13-12, accès refait en
+  2026.12.14-3)** : **depuis le téléphone uniquement** (flèche
+  haut → appli **Carte / GPS** ; la touche virgule à côté du N
+  n'ouvre plus la carte, plus de bouton carte dans le HUD) — ville,
   campagne et mer en plein écran, 🏷️ maisons à vendre avec prix,
   🏠 maisons achetées, ⛽ stations, flèche de ta voiture. Clique ou
   touche n'importe quel endroit : un **point GPS 📍** est posé,
   itinéraire violet sur la minimap (trait parcouru effacé, recalcul
   si détour, guidage en haut de l'écran), bouton **Effacer le
-  point**, Échap ou virgule referme, jeu en pause carte ouverte.
+  point**, Échap referme, jeu en pause carte ouverte.
   **Zoom carte, achat depuis la carte, tic-tac (version
   2026.12.13-13)** : sur la grande carte, **molette** zoom centré
   curseur, **glisser** pour déplacer, **pincement** tactile,
@@ -390,6 +394,465 @@ sur la carrosserie. Si aucun feu n'est identifiable sur un modèle
   dessinée : porte ouverte, on voit l'intérieur du garage et
   la voiture depuis l'allée ; porte fermée, fermée proprement,
   animation et collisions inchangées.
+  **Version 2026.12.14-22 (correction urgente monde
+  blanc)** : les coques du port ajoutées en -19
+  (cargo et voiliers, `ExtrudeGeometry` non indexées)
+  faisaient planter la fusion des géométries
+  (`g.index.count` sur null) : le monde ne se générait
+  plus et le mode conduite refusait de démarrer.
+  `batchAdd` indexe maintenant toute géométrie non
+  indexée (et garantit normales/UV), au centre, pour
+  toutes les zones. Rien d'autre changé.
+  **Version 2026.12.14-21 (autoroute périphérique en
+  hauteur)** : grosse autoroute **A1 sur piliers** autour
+  des extrémités de la ville (axe à ±485 m, tablier à
+  12 m, coins arrondis R=95 m, environ 2,75 km), ouverte
+  côté mer : les deux extrémités sud descendent en pente
+  douce (6,4 % max) et se raccordent au sol à la rocade
+  sud avant le front de mer, d'où les avenues vers le
+  Pont de la Mer et le Port — **rien sur l'eau**.
+  **2×2 voies** de 3,5 m, bande d'arrêt d'urgence de
+  2,6 m, terre-plein central béton de 2,6 m, glissières
+  de rive, marquages à échelle réelle (rives, pointillés
+  6 m, chevrons de bouche, flèches, joints de dilatation,
+  réflecteurs, bornes kilométriques), lampadaires double
+  bras émissifs, piliers centraux à chevêtre ancrés au
+  terrain (jamais dans une route au sol). **Échangeurs**
+  à bretelles d'insertion/sortie à droite avec voies
+  d'accélération/décélération parallèles (pente max
+  8,2 %, raccords sans marche) : Sortie 1 ouest, Sortie 2
+  nord, Sortie 3 est, Sortie 4 Circuit Dôme (demi-
+  échangeur : sortie sud, entrée nord qui passe au-dessus
+  des bretelles de l'échangeur ouest), Sortie 5 Port /
+  Pont de la Mer aux terminus. **Gros panneaux bleus**
+  détaillés : 10 portiques au-dessus des chaussées
+  (destinations, distances, flèches, cartouche de
+  sortie), panneaux latéraux de confirmation, panneaux
+  d'entrée d'autoroute et limitations **130** (70 sur
+  bretelles, limite HUD raccordée), textures canvas
+  nettes, cadres, dos et supports ancrés, émissif nuit
+  sans lumière ponctuelle. Hauteur physique = hauteur
+  dessinée partout (étage choisi par la hauteur de
+  caisse : sous le tablier on reste au sol), glissières
+  et terre-plein solides datés en hauteur, pas de chute,
+  pas de face-à-face. **GPS orienté** : deux chaînes de
+  nœuds dans le bon sens, bretelles orientées, poids
+  temps réel pour préférer l'autoroute sur les longs
+  trajets ; tracé bleu sur minimap et grande carte,
+  découverte +40 €. Emprise auditée en simulation Node
+  sur le code extrait : zéro bâtiment/maison dans
+  l'emprise, végétation et mobilier retirés du couloir,
+  tour complet et chaque bretelle roulés sans marche ni
+  collision, caméra en repère de pente vérifiée sur les
+  rampes. Limites honnêtes : pas de capture WebGL
+  réelle, pas de circulation IA sur l'autoroute (la
+  circulation existante n'est pas touchée), rendu à
+  confirmer en jeu.
+  **Version 2026.12.14-20 (finitions + audit final)** :
+  passe de finition sur les 6 bâtiments, le pont et le
+  dôme, sans nouveauté de gameplay. **Enseignes ancrées** :
+  cadre complet pour l'enseigne de toit de l'hôtel (avant,
+  poteaux au centre et enseignes à 15 m en l'air),
+  poteaux de l'enseigne parking posés sur la dalle du
+  toit avec bras, linteaux de portail casse/entrepôt,
+  poteaux pleine hauteur du panneau CRÉNEAU, panneau
+  consignes auto-école relevé (bas enterré de 0,8 m),
+  consoles des enseignes extérieures du dôme, bannières
+  intérieures câblées au mur, enseigne des stands sur
+  poteaux. **Alignements** : places des deux rangées de
+  l'hôtel peintes en grille de 6,5 m, voitures centrées
+  et axe d'entrée libéré ; camions de l'entrepôt face
+  aux portes de quai, hors de la voie peinte, et bureau
+  déplacé au coin sud-ouest (avant, en plein portail) ;
+  places auto-école en grille de 7 m, troisième rangée
+  de la casse marquée en cases de 8 m. **Textures** :
+  dessus du parvis de l'hôtel, de la piste auto-école,
+  de l'accès port et de l'allée casse à échelle réelle
+  (avant étirées en bandes), anisotropie 4 → 8 sur les
+  surfaces roulées (routes, intersections, trottoirs,
+  parkings, piste et béton du dôme, tablier du pont,
+  dalles et rampes du parking ; herbe et champs restent
+  à 4 pour la performance). Petits éléments flottants
+  ou enfoncés corrigés (palettes, roues du chariot, de
+  la dépanneuse et des grues, piles de pneus, banc).
+  **Audit final en simulation Node** (code extrait) :
+  zéro ancien élément dans les 6 emplacements, le
+  couloir du pont et l'ellipse du dôme ; accès roulés
+  sans collision (hôtel, auto-école et parcours complet,
+  port, casse, entrepôt, montée et descente complètes
+  du parking, pont, piste du dôme de 778 m) ; fonctions
+  vérifiées (suite hôtel 4 500 €, livraisons
+  port/entrepôt ×1,5, remorquage vers la casse, défi
+  auto-école). Limite honnête : pas de capture WebGL
+  réelle, le rendu reste à confirmer en jeu.
+  **Version 2026.12.14-19 (port, entrepôt et casse détaillés)** :
+  les trois sites de l'est sont redétaillés, sans toucher à
+  la physique, aux collisions ni aux missions (livraisons
+  port/entrepôt ×1,5, remorquage casse). **Port** : quai
+  béton texturé à échelle réelle, zones de conteneurs
+  marquées et numérotées au sol, bord de quai rayé de
+  danger, conteneurs texturés (ondulations, portes à
+  crémones, logos et numéros de compagnies fictives, toit
+  nervuré — UV remappées par face), grues portiques avec
+  flèche au-dessus de la mer, mât en A, haubans, cabine
+  vitrée, contreventements, bogies sur rails à traverses,
+  cargo **Atlantique** à coque profilée (proue, carène
+  rouge, ligne de flottaison, nom sur la coque, château
+  arrière étagé à passerelle vitrée, cheminée, mât radar,
+  canot de sauvetage, guindeau, amarres vers les bollards,
+  passerelle d'embarquement), voiliers à coque profilée,
+  cabine, bôme, grand-voile et foc triangulaires.
+  **Entrepôt** : hall en bardage texturé (nervures,
+  soubassement, lanterneaux, descentes d'eau), portes
+  sectionnelles à lamelles et hublots avec encadrements,
+  rails, niveleurs et seuils rayés, auvent sur consoles,
+  conteneurs texturés, chariot élévateur complet (roues,
+  cage, gyrophare, palette), cour asphaltée texturée.
+  **Casse** : clôture en tôle ondulée texturée rouillée,
+  épaves écrasées détaillées (habitacle vitré, feux,
+  roues, pare-chocs, rouille), rangées d'épaves en cases
+  peintes numérotées, grue à flèche treillis avec élingues
+  4 points, dépanneuse complète (cabine vitrée, bras de
+  remorquage, gyrophare, vraies roues), grande porte
+  d'atelier sectionnelle. Marquages relevés de 3 à 4 cm
+  avec polygonOffset (anti z-fighting de la -17), plaques
+  écartées de 12 à 15 cm. Vérifié en simulation Node sur
+  le code extrait : accès roulés aller-retour port,
+  entrepôt et casse sans blocage, colliders -17 alignés
+  sur les emprises dessinées, géométries finies et UV des
+  conteneurs par face. Limite honnête : pas de capture
+  WebGL réelle, le rendu reste à confirmer en jeu.
+  **Version 2026.12.14-18 (parking à étages refait)** :
+  le parking nord-est est entièrement redétaillé, sans
+  toucher à la physique ni aux collisions. Textures
+  béton/asphalte à échelle réelle (dalles à joints tous
+  les 3 m, rampes rainurées antidérapantes, plafonds à
+  panneaux + poutres, piliers béton), voies de circulation
+  peintes avec bordures jaunes, lignes discontinues et
+  flèches de sens à chaque palier et dans les rampes
+  (montée/descente séparées), 32 places numérotées par
+  niveau (101 à 432, butées de roue) dont 2 places
+  handicapées bleues près de l'escalier, voitures garées
+  réalignées sur les places (22 au lieu de 11, niveau 2
+  garni lui aussi, colliders par niveau conservés),
+  panneaux niveau/montée/sortie sur poteaux aux quatre
+  coins de chaque niveau, néons en rangées sous dalle et
+  dans les rampes (émissif seulement, aucune lumière
+  ajoutée), piliers avec bande de couleur par niveau et
+  protections basses, garde-corps à barreaux (muret bas +
+  lisses, inclinés le long des rampes) au lieu des murs
+  pleins effet bunker, entrée complétée (enseigne ENTRÉE,
+  borne ticket, tarif, ralentisseur). Marquages relevés
+  de 3 à 5 cm avec polygonOffset (anti z-fighting de la
+  -17). Vérifié en simulation Node sur le code extrait :
+  montée rez-de-chaussée → toit et descente complète à
+  2, 5 et 9 m/s (353 m, tangage max 3,05° = pente des
+  rampes, aucun saut de dalle), boucle de circulation à
+  chaque niveau, alignement des 22 voitures sur les
+  places. Limite honnête : pas de capture WebGL réelle,
+  le rendu reste à confirmer en jeu.
+  **Version 2026.12.14-17 (fondations invisibles)** :
+  audit qualité, trois corrections sans nouveauté visible.
+  1) Voitures traversables : les 42 voitures garées des
+  nouveaux bâtiments (hôtel 9, auto-école 3, casse 16,
+  parking 11, entrepôt 3) ont maintenant des collisions
+  alignées, avec hauteur : celles du parking ne bloquent
+  que leur niveau (on roule et on marche dessous/dessus
+  sans mur invisible). Idem épaves écrasées, grue et
+  dépanneuse de la casse (on passe sous la voiture
+  suspendue), conteneurs et chariot de l'entrepôt, bureau
+  de l'entrepôt. 2) Plaques qui vibrent (z-fighting) :
+  marquages au sol relevés de 3-4 cm avec polygonOffset,
+  plaques murales écartées de 12-15 cm (façade entrepôt
+  refaite couche par couche, numéros de quai suspendus à
+  l'auvent), caméra resserrée en conduite (near 0,3 /
+  far 1600 au lieu de 0,05/1900 ; capot et intérieurs
+  gardent un near de 0,08, visualiseur inchangé).
+  3) Panneaux STOP (128) et limitations (153) : socle
+  béton, poteau plus épais jusqu'à 3,60 m, panneau
+  extrudé de 8 cm avec dos/cadre, pattes de fixation et
+  boulons, toujours instanciés aux mêmes positions.
+  Vérifié en simulation Node sur le code extrait, deux
+  fois : 42 colliders présents et testés en conduite et
+  à pied, niveaux du parking non bloqués, écarts mesurés.
+  Limite honnête : pas de capture WebGL réelle, le rendu
+  reste à confirmer en jeu.
+  **Version 2026.12.14-16 (nettoyage des 6 bâtiments)** :
+  retour de test : les anciens bâtiments étaient mélangés aux
+  nouveaux. Cause : le nettoyage des emplacements filtrait par
+  centre et ratait des listes entières — les 8 maisons, clôtures
+  et allées de l'îlot résidentiel dans l'entrepôt, les arbres/
+  lampadaires/bancs en tableaux (jamais retirés), les flèches de
+  l'ancien parking sous l'auto-école et le parking à étages, les
+  voitures garées en travers des portails casse/auto-école.
+  Nettoyage refait par chevauchement réel de toutes les listes,
+  sol d'îlot neutre, corridors de portail dégagés, promenade du
+  front de mer interrompue à l'accès du port. Parking à étages :
+  roues désalignées corrigées (une roue dépassant le mur sur un
+  palier retombait sur le trottoir, chute de 3,2 m ; dalle pleine
+  qui fermait les trémies de rampes retirée, poutres de rive à la
+  place). Finitions ajoutées partout : marches/bornes/haies de
+  l'hôtel, flèches et piles de pneus de l'auto-école,
+  cheminement piéton et bouées du port, panneaux PNEUS/MOTEURS
+  de la casse, bandes de niveau colorées et cage d'escalier du
+  parking, numéros de quai et voies peintes de l'entrepôt
+  (conteneurs superposés au même endroit corrigés). Vérifié en
+  simulation, deux fois : intersections anciens éléments = 0 sur
+  les 6 emplacements, montée/descente complète du parking à
+  3/6/10 m/s sans saut de roue, accès tous libres. Note : il
+  reste 11 maisons à vendre (les 2 de l'ancien îlot de
+  l'entrepôt ont disparu avec lui).
+  **Version 2026.12.14-15 (Entrepôt logistique)** : sixième
+  et dernier bâtiment utile de la liste, à l'est de la ville :
+  grand hall avec bandeau bleu et enseigne, 5 quais de
+  chargement à portes sectionnelles, cour asphaltée,
+  camions aux quais, conteneurs, palettes, chariot
+  élévateur, bureau vitré, clôture et portail livraisons.
+  Les **livraisons (J)** partent et arrivent souvent ici,
+  **payées 1,5 fois plus** comme au port ; arrêté dans la
+  cour, **Entrée** lance directement une livraison. Icône
+  🏭 carte/GPS, lieu découvert.
+  **Version 2026.12.14-14 (Parking à étages)** : cinquième
+  bâtiment utile, au nord-est de la ville : **4 niveaux
+  roulables superposés** (rez-de-chaussée, niveau 1, niveau 2,
+  toit à 9,8 m avec vue), entrée au sud-ouest sous barrière
+  levée, rampes ouest/est/ouest enchaînées, places marquées
+  et voitures garées à chaque niveau, piliers, garde-corps
+  entre rampes et dalles, panneaux de niveau, éclairage
+  émissif sous dalles, caméra plafonnée sous la dalle du
+  dessus. La hauteur physique choisit le niveau selon la
+  hauteur de la caisse : on roule sous les dalles, sur les
+  rampes et sur le toit sans traverser. Icône 🅿️ carte/GPS,
+  lieu découvert.
+  **Version 2026.12.14-13 (Casse / Remorquage)** : quatrième
+  bâtiment utile, à l'est de la ville : cour clôturée avec
+  portail, atelier, rangées d'épaves (voitures du quotidien),
+  voitures écrasées empilées, piles de pneus, grue tenant une
+  épave, dépanneuse garée. **Missions de remorquage** :
+  arrêté devant le portail, **Entrée** (ou téléphone →
+  Missions → Remorquage) envoie chercher une voiture en
+  panne au bord d'une route ; arrêté à côté, elle s'accroche
+  et te suit derrière jusqu'à la cour de la casse, contre de
+  l'argent selon la distance. Icône 🪝 carte/GPS, lieu
+  découvert. Les abords des entrées des bâtiments utiles
+  sont libérés des voitures garées génériques.
+  **Version 2026.12.14-12 (Port)** : troisième bâtiment utile,
+  au sud-est au bord de la mer, accès en prolongeant la
+  rocade est vers le sud (limite sud de la map ouverte dans
+  le couloir du port, pas de barrière invisible) : grand quai
+  béton roulable, conteneurs empilés, deux grues portiques
+  sur rails avec conteneur suspendu, cargo à quai chargé de
+  conteneurs, voiliers, bureau du port, bollards,
+  garde-corps sur les bords (pas de chute dans l'eau),
+  lampadaires. Les **livraisons (J)** passent souvent par le
+  port et sont **payées 1,5 fois plus** ; arrêté sur le quai,
+  **Entrée** lance directement une livraison. Icône ⚓
+  carte/GPS, lieu découvert.
+  **Version 2026.12.14-11 (Auto-école)** : deuxième bâtiment
+  utile, au sud-ouest de la ville sur l'ancien parking :
+  bâtiment avec enseigne, piste d'exercices clôturée
+  (ouvertures à l'est et au sud), plots de slalom orange,
+  case de créneau marquée, panneau des consignes, voitures
+  école garées devant. Arrêté en voiture devant le bâtiment,
+  **Entrée** lance le **défi chronométré** : anneaux verts à
+  suivre, slalom entre les plots (plot touché = +3 s),
+  arrêt dans la case du créneau, retour à l'arrivée,
+  récompense en argent selon le temps. Icône 🎓 carte/GPS,
+  lieu découvert, clients taxi possibles devant.
+  **Version 2026.12.14-10 (pneus du pont + Hôtel Panoramique)** :
+  le petit problème de pneus sur le pont venait de l'effet
+  bordure : sur la pente du tablier (~12 %), la montée
+  régulière des roues dépassait le seuil bordure, donc ça
+  secouait, freinait et soulevait la caisse en permanence en
+  montée. Seul l'excès brutal par rapport à la montée
+  attendue de la pente compte maintenant, et l'amortissement
+  de caisse est relatif à cette montée (retard caisse/tablier
+  mesuré : 0,16 m → 0,015 m à 100 km/h). Premier des gros
+  bâtiments utiles choisis : **🏨 Hôtel Panoramique**, grande
+  tour vitrée près du boulevard au centre de la ville, parvis
+  avec parking, entrée sous auvent, icône carte/GPS et lieu
+  découvert. Arrêté devant, **Entrée** achète la **suite
+  panoramique** du dernier étage (4 500 €, sauvegardée) puis
+  monte dedans en première personne (souris verrouillée au
+  clic) : baie vitrée tout autour, vue sur toute la ville,
+  grand lit pour dormir jusqu'au matin, canapé, bureau,
+  salle de bain ; Échap redescend sur le parvis.
+  **Version 2026.12.14-9 (caméra en repère de pente + pont
+  refait aux jonctions)** : la -8 n'avait rien changé au
+  ressenti parce qu'elle ne corrigeait que le retard de
+  lissage, pas le repère : la caméra restait positionnée en
+  hauteur absolue, donc à 4,6 m au-dessus du tablier en
+  montée contre 2,55 m en descente (vue 1), visée
+  horizontale, route qui monte dans l'image puis tombe
+  dessous. Refonte : caméra et visée définies dans le repère
+  de la pente sous la voiture (distance le long de la pente
+  et hauteur au-dessus de la surface constantes, visée qui
+  suit la pente) sur toutes les vues de poursuite, la vue
+  verrouillée, la vue libre et la visée capot — cadrage de
+  montée/descente identique au plat, pont, rampe et piste du
+  dôme, collines. **Pont refait aux jonctions** : l'axe passe
+  en sin², tangente horizontale aux extrémités, arrivée
+  perpendiculaire aux avenues en jonction en T propre
+  (avant : diagonale à 35°) ; tablier marqué entre les
+  bouches, dalles de jonction plain-pied sans marquage en
+  travers de l'avenue, ailes de culée béton, rails inclinés
+  selon la pente sur poteaux posés sur le tablier (avant :
+  rails horizontaux flottant ~0,9 m en pente), lampadaires
+  posés sur le tablier, piles avec chevêtre jointif sous le
+  tablier, haubans ancrés au bord du tablier.
+  **Version 2026.12.14-8 (caméra des pentes + jonctions du pont)** :
+  la caméra de poursuite ne se colle plus à la voiture en
+  montée et ne remonte plus trop en descente (lissage
+  asymétrique sans anticipation remplacé par un lissage
+  symétrique qui anticipe la vitesse de la voiture ; hauteur
+  et distance relatives stables sur le pont, la rampe du
+  dôme, la piste et les collines, plancher calculé sur la
+  vraie surface). **Jonctions du Pont de la Mer** refaites
+  propres : les disques blancs sur les voies (piles qui
+  dépassaient à travers le tablier encore bas aux extrémités)
+  sont enlevés, tablier arrêté aux avenues avec dalle de
+  jonction en asphalte uni et culée béton, promenade du
+  front de mer interrompue au droit du pont au lieu de
+  traverser la chaussée.
+  **Version 2026.12.14-7 (barrières invisibles enlevées)** :
+  la limite sud de la map (z = 452) fermait l'accès au
+  **Pont de la Mer** : elle suit maintenant le tablier dans
+  le couloir du pont, on peut enfin rouler dessus d'une
+  avenue à l'autre. À l'entrée du dôme, les colliders des
+  parapets de rampe continuaient 6 m après la fin des
+  parapets dessinés et fermaient la bouche de la rampe :
+  alignés sur le visuel, on peut tourner sur la piste à
+  gauche comme à droite. Colliders du mur du dôme et des
+  barrières du pont alignés sur l'ouverture du portail et
+  les rails dessinés.
+  **Version 2026.12.14-6 (dôme lisible + accès propre)** :
+  intérieur du dôme **plus cramé blanc** (les matériaux du
+  circuit prenaient les reflets studio à fond) : **piste en
+  asphalte foncé**, dégagements gris moyen, sol béton clair
+  mais pas blanc, marquages et vibreurs nets, éclairage
+  intérieur équilibré jour et nuit, brouillard repoussé dans
+  le dôme. **Route d'accès** : marquages à échelle réelle
+  (rives 15 cm, pointillés, ligne d'arrêt), jonction avec la
+  rocade en asphalte uni sans passage piéton géant qui se
+  chevauche, dalle resserrée, **panneau directionnel bleu
+  lisible des deux côtés**, lampadaires alignés des deux
+  côtés, plus de poteau électrique planté au hasard, anneau
+  béton étroit au pied du dôme au lieu du grand disque gris.
+  **Paroi extérieure du dôme détaillée** : panneaux à joints,
+  contreforts béton, soubassement, grande enseigne, texture
+  non étirée. **🌉 Pont de la Mer** : énorme pont haubané au
+  sud, de l'avenue ouest à l'avenue est au-dessus de l'eau,
+  tablier jusqu'à 26 m, piles dans l'eau, barrières,
+  lampadaires, icône carte et GPS. **Voitures garées et taxi
+  plus détaillés** : modèles du quotidien façon françaises
+  (sans logo), peinture vernie, feux/calandre/rétros/jantes/
+  plaques instanciés, taxi berline blanche détaillée avec
+  bandeau jaune et enseigne lumineuse.
+  **Version 2026.12.14-5 (personnage fluide + lunettes)** :
+  à pied, les **ombres et l'environnement sont recalculés à
+  chaque image** comme avant l'optimisation anti micro-lags
+  (en conduite, le gain est conservé) : l'ombre du personnage
+  n'avance plus par à-coups une image sur deux. **Lunettes de
+  soleil redessinées** à la bonne taille (verres galbés,
+  branches jusqu'aux oreilles, avant dégagé du visage) et
+  incluses dans le fondu d'entrée/sortie de la voiture.
+  **Version 2026.12.14-4 (circuit tout béton, colline enlevée)** :
+  la **colline de terre est enlevée** dans le dôme et sur
+  l'accès. Le sol du dôme est **à plat** (hauteur de la ville),
+  l'accès depuis la rocade est une **dalle de béton** bordée de
+  murs de soutènement et de bordures en béton, et la rampe
+  d'entrée est une **dalle en béton sur piliers** avec parapets.
+  **Piste entièrement refaite, clean** : ~778 m, dénivelé max
+  **6,5 m** (avant 16 m), parties surélevées en dalles béton
+  sur piliers avec poutres de rive, dessous ouvert, sol
+  intérieur en béton texturé. Droite sud, courbe rapide est,
+  épingle nord-est, esses, descente ouest, chicane, vibreurs,
+  barrières, tribune, stands inchangés dans l'esprit. Aucune
+  marche de l'accès à la piste, hauteur physique = hauteur
+  dessinée.
+  **Version 2026.12.14-2 (circuit sous dôme + téléphone +
+  anti micro-lags + lunettes)** : **Circuit Dôme** à l'ouest de
+  la campagne — énorme bâtiment elliptique (300 × 256 m) avec
+  dôme, bande vitrée, portail à enseigne et rampe d'entrée
+  éclairée depuis la route de la rocade ouest ; dedans, circuit
+  fermé de **640 m** (dénivelé 0–13 m, banking léger, épingles,
+  esses, courbes rapides), vibreurs rouge/blanc, barrières avec
+  glissement, tribune, stands/paddock, portique de départ,
+  éclairage intérieur émissif sans lumière ponctuelle ajoutée ;
+  sol physique suivant le tracé roue par roue, icône 🏁 minimap
+  et grande carte, GPS jusqu'à l'entrée. **Téléphone** (flèche
+  haut ou bouton 📱, navigation flèches + Entrée, flèche gauche
+  pour fermer) : **taxi IA** qui vient chercher le personnage
+  en suivant les routes et l'emmène au point GPS (course payée
+  à l'arrivée), **livraison de voiture** au choix du modèle,
+  carte. **Anti micro-lags** : géométries fusionnées et
+  instances découpées par régions de 440 m avec frustum culling
+  (avant : toute la carte dessinée à chaque image), index
+  spatiaux pour la physique des pneus, zéro allocation par image
+  dans la boucle pneus, environnement recalculé 10 fois/s,
+  carte d'ombres une image sur deux, qualité auto à hystérésis
+  renforcée. **Bug lunettes corrigé** : l'armature du personnage
+  est en centimètres (échelle 100), les lunettes faisaient 8,5 m
+  de large — le gros rectangle noir signalé ; réduites à la
+  bonne échelle sur le visage.
+  **Version 2026.12.14-3 (circuit et accès refaits, carte via
+  téléphone, nouvelles applis)** : la **piste transparente** venait
+  de l'ordre des triangles du ruban (normales vers le bas, face
+  invisible d'en haut) — winding corrigé, **asphalte texturé
+  100 % opaque**, dégagements béton texturés, jupes latérales
+  jusqu'au sol du dôme. **Circuit allongé à ~820 m** (dôme
+  agrandi à 324 × 276 m, dénivelé 16 m) avec plus de variations :
+  longue droite sud, kink rapide, courbe relevée, épingle
+  nord-est, esses en crête, descente ouest, chicane. **Route
+  d'accès refaite en remblai** : profil unique partagé par le
+  terrain (talus/dune de terre des deux côtés), le dessin (ruban
+  dense tous les 4 m) et la physique des roues — départ à
+  hauteur de la rocade, montée régulière (11 % max), rampe
+  intérieure alignée jusqu'à la piste, **aucune marche ni vide
+  sous la route** de la ville à la piste. **Carte** : la touche
+  **virgule** n'ouvre plus rien et le bouton carte du HUD est
+  retiré ; la grande carte s'ouvre **depuis le téléphone**
+  (flèche haut → **Carte / GPS**, zoom/point GPS/achat maison
+  inchangés). **Nouvelles applis téléphone** : **Missions**
+  (taxi/livraison), **Météo** (auto/soleil/nuageux/pluie/
+  brouillard/neige), **Heure** (jour/nuit/auto), **Banque**
+  (solde, maisons, carburant, derniers mouvements), **Photo**
+  (capture PNG), en plus de Carte, taxi IA et livraison de
+  voiture.
+  **Version 2026.12.14-1 (portes intérieures automatiques +
+  souris verrouillée)** : dans la maison, les **portes des
+  pièces** (chambre, salle de bain, bureau, couloir/garage)
+  existent maintenant pour de vrai — panneau, cadre et poignée
+  sur charnières — et **s'ouvrent automatiquement quand on
+  arrive devant**, puis se referment quand on s'éloigne.
+  Vue première personne : un **clic verrouille la souris**
+  (Pointer Lock), la bouger bouge la vue sans maintenir le
+  clic gauche ; **Échap libère la souris**, Échap à nouveau
+  pour ressortir. Mobile/tactile inchangé (glisser), et hors
+  maison le comportement de la souris ne change pas.
+  **Version 2026.12.13-21 (portière tous modèles + animation fluide)** :
+  animation portière conducteur étendue à la M2, M3, M5, M8, X5 M
+  et iX (composants d'origine repérés par connexité, aucun triangle
+  perdu, voiture identique portière fermée ; vitre M2 découpée au
+  montant B). X6 M, XM et i4 : carrosserie fusionnée en un seul
+  composant dans le modèle 3D, portière non séparable proprement,
+  comportement inchangé. Entrée/sortie du personnage adoucie :
+  fondu d'apparition et enfoncement au siège (il se lève/s'assoit
+  au lieu d'apparaître d'un coup), trajectoire et cap continus
+  (Catmull-Rom), porte et geste en smootherstep, approche en
+  courbe, foulée lissée.
+  **Version 2026.12.13-20 (TEST portière M4 / M4 Competition)** :
+  la portière conducteur existe déjà en pièces séparées dans ces
+  deux modèles (peau, vitre, poignée, panneau intérieur, joints),
+  fusionnées par matériau : composants d'origine repérés par
+  connexité géométrique et mis sur un pivot aux charnières avant,
+  rétroviseur conducteur solidaire, aucun triangle ajouté ni
+  perdu, voiture identique portière fermée. F : le personnage
+  ouvre la portière, descend/s'assoit, la referme avec le geste
+  du bras (clip Interact du modèle), claquement de serrure ;
+  bouton 🚪 Portes dans le visualiseur pour ces deux modèles.
+  Autres modèles inchangés. Réversible en un commit si le test
+  ne plaît pas.
   **Écran de chargement (versions 2026.12.12-18 et -19)** : au premier
   chargement et à l'entrée en mode Conduire, un écran plein écran
   « BMW Drive 3D » (logo original dessiné en SVG, pas de logo
@@ -442,7 +905,7 @@ un seul fichier, aucune installation (connexion internet requise pour la librair
 
 | Action | PC (clavier) | Mobile |
 |---|---|---|
-| Accélérer | `Z` / `↑` | bouton **Gaz** |
+| Accélérer | `Z` (`↑` ouvre le téléphone) | bouton **Gaz** |
 | Freiner / marche arrière | `S` / `↓` | bouton **Frein** |
 | Tourner | `Q` `D` / `A` `D` / `←` `→` | boutons **◀ ▶** |
 | Frein à main (dérive) | `Espace` | bouton **Frein à main** |
@@ -467,7 +930,8 @@ un seul fichier, aucune installation (connexion internet requise pour la librair
 | **Livraisons colis** 📦 | `J` ou bouton 📦 Livraison | bouton 📦 Livraison |
 | **Acheter / rentrer / sortir maison** 🏠 | `Entrée` arrêté devant ou à pied, ou bouton 🏠 Maison | bouton 🏠 Maison |
 | **Menu Info** ℹ️ | `I` ou bouton ℹ️ Info | bouton ℹ️ Info |
-| **Carte en grand** 🗺️ (zoom molette/glisser, point GPS ou achat maison au clic) | `,` ou bouton 🗺️ Carte | bouton 🗺️ **Carte**, pincement pour zoomer |
+| **Téléphone** 📱 (Carte/GPS, taxi, voiture, missions, météo, heure, banque, photo) | `↑` ou bouton 📱, puis `↑`/`↓` + `Entrée`, `←` retour/fermer | bouton 📱 **Tél.**, toucher les applis |
+| **Carte en grand** 🗺️ (zoom molette/glisser, point GPS ou achat maison au clic) | depuis le téléphone : `↑` → **Carte / GPS** (la virgule ne l'ouvre plus) | depuis le téléphone 📱, pincement pour zoomer |
 | Retour au visualiseur | `Échap` ou bouton ✕ | bouton ✕ |
 
 En jeu, tu as aussi :
