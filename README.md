@@ -394,6 +394,41 @@ sur la carrosserie. Si aucun feu n'est identifiable sur un modèle
   dessinée : porte ouverte, on voit l'intérieur du garage et
   la voiture depuis l'allée ; porte fermée, fermée proprement,
   animation et collisions inchangées.
+  **Version 2026.12.14-25 (Lots 2B + 3A)** :
+  panneaux d'autoroute et enseignes des bâtiments
+  utiles à 75 % de résolution (mémoire GPU
+  allégée, texte net à distance normale) ;
+  intérieurs des maisons : échelle de texture par
+  mètre (parquet, carrelage, béton, enduit des
+  murs et du plafond à échelle cohérente),
+  chambranles de portes décalés (fin des
+  vibrations), porte d'entrée à vraie ouverture
+  vitrée avec cadre, plinthes recalées et corniche
+  blanche, petits recalages (tapis, chaises,
+  plaid, carrelage bain, tablettes garage).
+  Voitures jouables et obstacles intérieurs non
+  touchés.
+  **Version 2026.12.14-24 (Lots 1b + 2A)** :
+  priorités d'affichage affinées (champs, chemins,
+  routes de campagne, raccords et gravier de
+  l'autoroute), marche et niveleur de l'entrepôt et
+  bandeau lumineux de l'hôtel recalés ; textures
+  partagées pour les panneaux d'autoroute
+  « limit »/« entry », les enseignes des bâtiments
+  utiles et le marqueur 🏠 des maisons achetées
+  (moins de mémoire, rendu identique). Voitures
+  jouables non touchées.
+  **Version 2026.12.14-23 (Lot 1 : fin des plaques
+  qui vibrent)** : priorités d'affichage
+  (`polygonOffset`) sur bordures, dalle du parking,
+  sol lointain, tablier/bretelles/gravier de
+  l'autoroute, raccords du Pont de la Mer, champs,
+  chemins et routes de campagne, marquages du port ;
+  place 432 du parking réparée (symbole handicapé
+  sorti de l'atlas des numéros dans sa propre
+  texture) ; vitre et poignée de la porte d'entrée
+  des maisons décalées de 5 mm. Hauteurs de conduite
+  inchangées, voitures jouables non touchées.
   **Version 2026.12.14-22 (correction urgente monde
   blanc)** : les coques du port ajoutées en -19
   (cargo et voiliers, `ExtrudeGeometry` non indexées)
